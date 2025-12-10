@@ -1,0 +1,268 @@
+unit dm.bancodados;
+
+{$mode ObjFPC}{$H+}
+
+interface
+
+uses
+  Classes, SysUtils, FileUtil, Dialogs, ZConnection, ZDataset,
+  SQLite3Conn, DB, SQLDB;
+  //uRESTDWResponseTranslator
+type
+
+  { TDMBancoDados }
+
+  TDMBancoDados = class(TDataModule)
+    Conexao_DB: TZConnection;
+    procedure DataModuleCreate(Sender: TObject);
+    procedure DataModuleDestroy(Sender: TObject);
+  private
+    FMsgErro: string;
+    sPathDLL, sPathBanco : String;
+    procedure ChecaBancoDados;
+  public
+    procedure Desconectar;
+    procedure ChecaConexao;
+    function NewQuery(): TZQuery;
+    property GetMsgErro: string read FMsgErro;
+  end;
+
+var
+  DMConexao: TDMBancoDados;
+
+implementation
+
+{$R *.lfm}
+
+{  }
+
+procedure TDMBancoDados.DataModuleCreate(Sender: TObject);
+begin
+  FMsgErro := '';
+  sPathBanco := ExtractFileDir(ParamStr(0)) + PathDelim + 'cef_loterias.db';
+  sPathDLL   := ExtractFileDir(ParamStr(0)) + PathDelim + 'sqlite3.dll';
+
+  ChecaBancoDados;
+
+  with Conexao_DB do begin
+     Protocol := 'sqlite';
+     AutoCommit := True;
+
+     Database   := sPathBanco;
+
+     {$IFDEF WINDOWS}
+        LibraryLocation := sPathDLL;
+     {$ENDIF}
+
+     Connect;
+  end;
+end;
+
+procedure TDMBancoDados.DataModuleDestroy(Sender: TObject);
+// desconecta do banco de daddos ao destruir este módulo
+begin
+  try
+    if Conexao_DB.Connected then
+       Conexao_DB.Disconnect;
+  except
+    on e: Exception do
+      FMsgErro := e.Message;
+  end;
+end;
+
+procedure TDMBancoDados.ChecaBancoDados;
+// se o banco não existe, vamos criar
+var
+  con: TSQLite3Connection;
+  tz : TSQLTransaction;
+begin
+  try
+    if not FileExists(sPathBanco) then begin
+       //conexão e transacão
+       con := TSQLite3Connection.Create(nil);
+       tz := TSQLTransaction.Create(nil);
+
+       con.DatabaseName := sPathBanco;
+
+       try
+         con.Open;
+         tz.DataBase := con;
+         tz.StartTransaction;
+
+         // cria as tabelas
+         con.ExecuteDirect('CREATE TABLE IF NOT EXISTS apostas_dados (' +
+                           'idaposta INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, ' +
+                           'nome VARCHAR(30) NOT NULL, ' +
+                           'data DATE NOT NULL, ' +
+                           'indesejadas VARCHAR(300) NOT NULL, ' +
+                           'fixas VARCHAR(300) NOT NULL, ' +
+                           'descricao TEXT NOT NULL, ' +
+                           'concurso INTEGER NOT NULL DEFAULT (0), ' +
+                           'arquivado INTEGER NOT NULL DEFAULT (0), ' +
+                           'iduser INTEGER NOT NULL DEFAULT (0), ' +
+                           'modelo INTEGER NOT NULL DEFAULT (0) ); ');
+
+         con.ExecuteDirect('CREATE TABLE IF NOT EXISTS apostas_jogos (' +
+                           'idjogo INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, ' +
+                           'idaposta INTEGER NOT NULL DEFAULT (0), ' +
+                           'jogo VARCHAR(300) NOT NULL, ' +
+                           'modelo INTEGER NOT NULL DEFAULT (0) ); ');
+
+         con.ExecuteDirect('CREATE TABLE IF NOT EXISTS fixas (' +
+                           'dezenas VARCHAR(300) NOT NULL, ' +
+                           'iduser INTEGER NOT NULL DEFAULT (0), ' +
+                           'modelo INTEGER NOT NULL DEFAULT (0) ); ');
+
+         con.ExecuteDirect('CREATE TABLE indesejadas (' +
+                           'dezenas VARCHAR(300) NOT NULL, ' +
+                           'iduser INTEGER NOT NULL DEFAULT (0), ' +
+                           'modelo INTEGER NOT NULL DEFAULT (0) ); ');
+
+         con.ExecuteDirect('CREATE TABLE IF NOT EXISTS lotofacil_valores (' +
+                            'Concurso INTEGER NOT NULL DEFAULT (0), ' +
+                            'Data DATE NOT NULL, ' +
+                            'TotalGanhador15 NUMERIC NOT NULL DEFAULT (0), ' +
+                            'TotalGanhador14 NUMERIC NOT NULL DEFAULT (0), ' +
+                            'TotalGanhador13 NUMERIC NOT NULL DEFAULT (0), ' +
+                            'TotalGanhador12 NUMERIC NOT NULL DEFAULT (0), ' +
+                            'TotalGanhador11 NUMERIC NOT NULL DEFAULT (0), ' +
+                            'ValorPremio15 REAL NOT NULL DEFAULT (0), ' +
+                            'ValorPremio14 REAL NOT NULL DEFAULT (0), ' +
+                            'ValorPremio13 REAL NOT NULL DEFAULT (0), ' +
+                            'ValorPremio12 REAL NOT NULL DEFAULT (0), ' +
+                            'ValorPremio11 REAL NOT NULL DEFAULT (0), ' +
+                            'Acumulado15 REAL NOT NULL DEFAULT (0), ' +
+                            'Acumulado14 REAL NOT NULL DEFAULT (0), ' +
+                            'Acumulado13 REAL NOT NULL DEFAULT (0), ' +
+                            'Acumulado12 REAL NOT NULL DEFAULT (0), ' +
+                            'Acumulado11 REAL NOT NULL DEFAULT (0), ' +
+                            'arrecadacao REAL NOT NULL DEFAULT (0), ' +
+                            'estimativa REAL NOT NULL DEFAULT (0), ' +
+                            'acumulado REAL NOT NULL DEFAULT (0), ' +
+                            'especial REAL NOT NULL DEFAULT (0)); ');
+
+         con.ExecuteDirect('CREATE TABLE IF NOT EXISTS lotomania_valores (' +
+                           'Concurso INTEGER NOT NULL DEFAULT (0), ' +
+                           'Data DATE NOT NULL, ' +
+                           'TotalGanhador20 NUMERIC NOT NULL DEFAULT (0), ' +
+                           'TotalGanhador19 NUMERIC NOT NULL DEFAULT (0), ' +
+                           'TotalGanhador18 NUMERIC NOT NULL DEFAULT (0), ' +
+                           'TotalGanhador17 NUMERIC NOT NULL DEFAULT (0), ' +
+                           'TotalGanhador16 NUMERIC NOT NULL DEFAULT (0), ' +
+                           'TotalGanhador15 NUMERIC NOT NULL DEFAULT (0), ' +
+                           'TotalGanhador00 INTEGER NOT NULL DEFAULT (0), ' +
+                           'ValorPremio20 REAL NOT NULL DEFAULT (0), ' +
+                           'ValorPremio19 REAL NOT NULL DEFAULT (0), ' +
+                           'ValorPremio18 REAL NOT NULL DEFAULT (0), ' +
+                           'ValorPremio17 REAL NOT NULL DEFAULT (0), ' +
+                           'ValorPremio16 REAL NOT NULL DEFAULT (0), ' +
+                           'ValorPremio15 REAL NOT NULL DEFAULT (0), ' +
+                           'ValorPremio00 REAL NOT NULL DEFAULT (0), ' +
+                           'Acumulado20 REAL NOT NULL DEFAULT (0), ' +
+                           'Acumulado19 REAL NOT NULL DEFAULT (0), ' +
+                           'Acumulado18 REAL NOT NULL DEFAULT (0), ' +
+                           'Acumulado17 REAL NOT NULL DEFAULT (0), ' +
+                           'Acumulado16 REAL NOT NULL DEFAULT (0), ' +
+                           'Acumulado15 REAL NOT NULL DEFAULT (0), ' +
+                           'Acumulado00 REAL NOT NULL DEFAULT (0), ' +
+                           'arrecadacao REAL NOT NULL DEFAULT (0), ' +
+                           'estimativa REAL NOT NULL DEFAULT (0), ' +
+                           'acumulado REAL NOT NULL DEFAULT (0)); ');
+
+         con.ExecuteDirect('CREATE TABLE IF NOT EXISTS megasena_valores (' +
+                           'Concurso INTEGER NOT NULL DEFAULT (0), ' +
+                           'Data DATE NOT NULL, ' +
+                           'TotalGanhador6 NUMERIC NOT NULL DEFAULT (0), ' +
+                           'TotalGanhador5 NUMERIC NOT NULL DEFAULT (0), ' +
+                           'TotalGanhador4 NUMERIC NOT NULL DEFAULT (0), ' +
+                           'ValorPremio6 REAL NOT NULL DEFAULT (0), ' +
+                           'ValorPremio5 REAL NOT NULL DEFAULT (0), ' +
+                           'ValorPremio4 REAL NOT NULL DEFAULT (0), ' +
+                           'Acumulado6 REAL NOT NULL DEFAULT (0), ' +
+                           'Acumulado5 REAL NOT NULL DEFAULT (0), ' +
+                           'Acumulado4 REAL NOT NULL DEFAULT (0), ' +
+                           'arrecadacao REAL NOT NULL DEFAULT (0), ' +
+                           'estimativa REAL NOT NULL DEFAULT (0), ' +
+                           'natal REAL NOT NULL DEFAULT (0), ' +
+                           'acumulado REAL NOT NULL DEFAULT (0)); ');
+
+         con.ExecuteDirect('CREATE TABLE IF NOT EXISTS resultados (' +
+                           'Concurso INTEGER NOT NULL DEFAULT (0), ' +
+                           'data DATE NOT NULL, ' +
+                           'Resultado VARCHAR (300) NOT NULL, ' +
+                           'modelo INTEGER NOT NULL DEFAULT (0), ' +
+                           'dtproxconcurso VARCHAR(20) ); ');
+
+         con.ExecuteDirect('CREATE TABLE IF NOT EXISTS users (' +
+                           'id INTEGER PRIMARY KEY AUTOINCREMENT,' +
+                           'isadmin INTEGER NOT NULL DEFAULT (0), ' +
+                           'isativo INTEGER NOT NULL DEFAULT (0), ' + 
+                           'name TEXT NOT NULL,' +
+                           'email TEXT NOT NULL UNIQUE,' +
+                           'username TEXT NOT NULL UNIQUE,' +
+                           'password TEXT NOT NULL); '); 
+         
+         //comita as transações e fecha
+         tz.Commit;
+         tz.Active := False;
+
+         //fecha a conexão
+         con.Close;
+       except
+         ShowMessage('Não foi possível crias as tabelas.');
+       end;
+
+       if Assigned(tz) then FreeAndNil(tz);
+       if Assigned(con) then FreeAndNil(con);
+    end;
+  except
+    ShowMessage('Não foi possível checar se o banco de dados existe.');
+  end;
+end;
+
+procedure TDMBancoDados.Desconectar;
+// desconecta do banco de dados
+begin
+  try
+    if Conexao_DB.Connected then
+       Conexao_DB.Disconnect;
+  except
+    on e: Exception do
+      FMsgErro := e.Message;
+  end;
+end;
+
+procedure TDMBancoDados.ChecaConexao;
+// se a conexão não estiver aberta, então tenta conectar no servidor/banco
+begin
+   FMsgErro := '';
+
+   try
+     if not Conexao_DB.Connected then Conexao_DB.Connect;
+   except
+    on e: Exception do
+      FMsgErro := e.Message;
+   end;
+end;
+
+function TDMBancoDados.NewQuery(): TZQuery;
+// retorna a instância de uma nova query
+begin
+  ChecaConexao;
+
+  Result := TZQuery.Create(nil);
+
+  if FMsgErro = EmptyStr then begin
+    try
+      Result.Connection := Conexao_DB;
+      Result.Close;
+      Result.SQL.Clear;
+    except
+      on e: Exception do
+        FMsgErro := e.Message;
+    end;
+  end;
+end;
+
+end.
+

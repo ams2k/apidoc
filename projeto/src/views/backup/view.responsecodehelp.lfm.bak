@@ -1,0 +1,256 @@
+object Form1: TForm1
+  Left = 417
+  Height = 544
+  Top = 250
+  Width = 778
+  Caption = 'Response Code'
+  ClientHeight = 544
+  ClientWidth = 778
+  Color = 11904921
+  Constraints.MinHeight = 544
+  Constraints.MinWidth = 778
+  Font.Height = -12
+  Font.Name = 'Sans'
+  Position = poScreenCenter
+  object PageControl1: TPageControl
+    Left = 0
+    Height = 544
+    Top = 0
+    Width = 778
+    ActivePage = TabSheetServerError
+    Align = alClient
+    TabIndex = 4
+    TabOrder = 0
+    object TabSheetInformal: TTabSheet
+      Caption = '1xx - Informal'
+      ClientHeight = 515
+      ClientWidth = 768
+      object Memo1: TMemo
+        Left = 4
+        Height = 507
+        Top = 4
+        Width = 760
+        Align = alClient
+        BorderSpacing.Around = 4
+        Font.Height = -13
+        Font.Name = 'Monospace, Sans'
+        Lines.Strings = (
+          ''
+          ' - 100 Continue'
+          ''
+          ' - 101 Switching Protocols'
+          ''
+          ' - 102 Processing'
+        )
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssBoth
+        TabOrder = 0
+      end
+    end
+    object TabSheetSuccess: TTabSheet
+      Caption = '2xx - Success'
+      ClientHeight = 515
+      ClientWidth = 768
+      object Memo2: TMemo
+        Left = 4
+        Height = 507
+        Top = 4
+        Width = 760
+        Align = alClient
+        BorderSpacing.Around = 4
+        Font.Height = -13
+        Font.Name = 'Monospace, Sans'
+        Lines.Strings = (
+          ''
+          ' - 200 Ok'
+          ''
+          ' - 201 Created'
+          ''
+          ' - 202 Accepted'
+          ''
+          ' - 203 Non-authoritative Information'
+          ''
+          ' - 204 No Content'
+          ''
+          ' - 205 Reset Content'
+          ''
+          ' - 206 Partial Content'
+          ''
+          ' - 207 Multi-Status'
+          ''
+          ' - 208 Already Reported'
+          ''
+          ' - 226 Im Used'
+        )
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssBoth
+        TabOrder = 0
+      end
+    end
+    object TabSheetRedirection: TTabSheet
+      Caption = '3xx - Redirection'
+      ClientHeight = 515
+      ClientWidth = 768
+      object Memo3: TMemo
+        Left = 4
+        Height = 507
+        Top = 4
+        Width = 760
+        Align = alClient
+        BorderSpacing.Around = 4
+        Font.Height = -13
+        Font.Name = 'Monospace, Sans'
+        Lines.Strings = (
+          ''
+          ' - 300 Multiple Choices'
+          ''
+          ' - 301 Moved Permanently'
+          ''
+          ' - 302 Found'
+          ''
+          ' - 303 See Other'
+          ''
+          ' - 304 Not Modified'
+          ''
+          ' - 305 Use Proxy'
+          ''
+          ' - 307 Temporary Redirect'
+          ''
+          ' - 308 Permanent Redirect'
+        )
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssBoth
+        TabOrder = 0
+      end
+    end
+    object TabSheetClientError: TTabSheet
+      Caption = '4xx - Client Error'
+      ClientHeight = 515
+      ClientWidth = 768
+      object Memo4: TMemo
+        Left = 4
+        Height = 507
+        Top = 4
+        Width = 760
+        Align = alClient
+        BorderSpacing.Around = 4
+        Font.Height = -13
+        Font.Name = 'Monospace, Sans'
+        Lines.Strings = (
+          ''
+          ' - 400 Bad Request'
+          ''
+          ' - 401 Unauthorized'
+          ''
+          ' - 402 Payment Required'
+          ''
+          ' - 403 Forbidden'
+          ''
+          ' - 404 Not Found'
+          ''
+          ' - 405 Method Not Allowed'
+          ''
+          ' - 406 Not Acceptable'
+          ''
+          ' - 407 Proxy Authentication Required'
+          ''
+          ' - 408 Request Timeout'
+          ''
+          ' - 409 Conflict'
+          ''
+          ' - 410 Gone'
+          ''
+          ' - 411 Length Required'
+          ''
+          ' - 412 Precondition Failed'
+          ''
+          ' - 413 Payload Too Large'
+          ''
+          ' - 414 Request-URI Too Long'
+          ''
+          ' - 415 Unsupported Media Type'
+          ''
+          ' - 416 Requested Range Not Satisfiable'
+          ''
+          ' - 417 Expectation Failed'
+          ''
+          ' - 418 I''m a teapot'
+          ''
+          ' - 421 Misdirected Request'
+          ''
+          ' - 422 Unprocessable Entity'
+          ''
+          ' - 423 Locked'
+          ''
+          ' - 424 Failed Dependency'
+          ''
+          ' - 426 Upgrade Required'
+          ''
+          ' - 428 Precondition Required'
+          ''
+          ' - 429 Too Many Requests'
+          ''
+          ' - 431 Request Header Fields Too Large'
+          ''
+          ' - 444 Connection Closed Without Response'
+          ''
+          ' - 451 Unavailable For Legal Reasons'
+          ''
+          ' - 499 Client Closed Request'
+        )
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssBoth
+        TabOrder = 0
+      end
+    end
+    object TabSheetServerError: TTabSheet
+      Caption = '5xx - Server Error'
+      ClientHeight = 515
+      ClientWidth = 768
+      object Memo5: TMemo
+        Left = 4
+        Height = 507
+        Top = 4
+        Width = 760
+        Align = alClient
+        BorderSpacing.Around = 4
+        Font.Height = -13
+        Font.Name = 'Monospace, Sans'
+        Lines.Strings = (
+          ''
+          ' - 500 Internal Server Error'
+          ''
+          ' - 501 Not Implemented'
+          ''
+          ' - 502 Bad Gateway'
+          ''
+          ' - 503 Service Unavailable'
+          ''
+          ' - 504 Gateway Timeout'
+          ''
+          ' - 505 HTTP Version Not Supported'
+          ''
+          ' - 506 Variant Also Negotiates'
+          ''
+          ' - 507 Insufficient Storage'
+          ''
+          ' - 508 Loop Detected'
+          ''
+          ' - 510 Not Extended'
+          ''
+          ' - 511 Network Authentication Required'
+          ''
+          ' - 599 Network Connect Timeout Error'
+        )
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssBoth
+        TabOrder = 0
+      end
+    end
+  end
+end

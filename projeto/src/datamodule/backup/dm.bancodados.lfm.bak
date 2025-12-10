@@ -1,0 +1,19 @@
+object DMBancoDados: TDMBancoDados
+  OnCreate = DataModuleCreate
+  OldCreateOrder = False
+  Height = 211
+  HorizontalOffset = 370
+  VerticalOffset = 250
+  Width = 281
+  object Conexao_DB: TZConnection
+    ControlsCodePage = cCP_UTF8
+    Properties.Strings = (
+      'RawStringEncoding=DB_CP'
+    )
+    DisableSavepoints = False
+    Port = 0
+    Protocol = 'sqlite'
+    Left = 109
+    Top = 57
+  end
+end

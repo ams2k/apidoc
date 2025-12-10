@@ -1,0 +1,543 @@
+object frmApiRotasItens: TfrmApiRotasItens
+  Left = 417
+  Height = 601
+  Top = 250
+  Width = 770
+  BorderIcons = [biSystemMenu, biMinimize]
+  BorderStyle = bsSingle
+  Caption = 'Cadastro de EndPoint'
+  ClientHeight = 601
+  ClientWidth = 770
+  Color = 11904921
+  Font.Height = -12
+  Font.Name = 'Sans'
+  OnCloseQuery = FormCloseQuery
+  OnShow = FormShow
+  Position = poMainFormCenter
+  object panTitulo: TPanel
+    Left = 0
+    Height = 42
+    Top = 0
+    Width = 770
+    Align = alTop
+    BevelOuter = bvNone
+    BorderStyle = bsSingle
+    Caption = 'CADASTRO DE ENDPOINT'
+    Color = 10177822
+    Font.Color = clWhite
+    Font.Height = -24
+    Font.Name = 'Sans'
+    Font.Style = [fsBold]
+    ParentBackground = False
+    ParentColor = False
+    ParentFont = False
+    TabOrder = 0
+  end
+  object edtIdItem: TEdit
+    Left = 207
+    Height = 29
+    Top = 63
+    Width = 44
+    Color = 9564657
+    TabOrder = 18
+    Text = '0'
+    Visible = False
+  end
+  object Label1: TLabel
+    Left = 9
+    Height = 17
+    Top = 95
+    Width = 33
+    Caption = 'Verbo'
+    Font.Height = -12
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object cboVerbo: TComboBox
+    Left = 9
+    Height = 28
+    Top = 113
+    Width = 108
+    Font.Height = -11
+    Font.Name = 'Sans'
+    ItemHeight = 0
+    Items.Strings = (
+      'GET'
+      'POST'
+      'PUT'
+      'DELETE'
+    )
+    ParentFont = False
+    Style = csDropDownList
+    TabOrder = 1
+  end
+  object Label2: TLabel
+    Left = 9
+    Height = 17
+    Top = 44
+    Width = 76
+    Caption = 'Rota Principal'
+  end
+  object edtRota: TEdit
+    Left = 9
+    Height = 29
+    Top = 62
+    Width = 196
+    ReadOnly = True
+    TabStop = False
+    TabOrder = 19
+  end
+  object Label3: TLabel
+    Left = 127
+    Height = 17
+    Top = 95
+    Width = 154
+    Caption = 'EndPoint  ( /{id},  /listagem )'
+  end
+  object edtEndPoint: TEditExt
+    Left = 127
+    Height = 29
+    Top = 113
+    Width = 270
+    MaxLength = 100
+    TabOrder = 2
+    FocusColor = 14024703
+  end
+  object Label4: TLabel
+    Left = 403
+    Height = 17
+    Top = 95
+    Width = 92
+    Caption = 'Descrição Breve'
+  end
+  object edtDescricaoBreve: TEditExt
+    Left = 403
+    Height = 29
+    Top = 113
+    Width = 290
+    MaxLength = 500
+    TabOrder = 3
+    FocusColor = 14024703
+  end
+  object Label5: TLabel
+    Left = 9
+    Height = 17
+    Top = 146
+    Width = 149
+    Caption = 'Descrição detalhada  [F12]'
+  end
+  object edtDescricaoLonga: TMemo
+    Left = 9
+    Height = 40
+    Top = 164
+    Width = 753
+    ScrollBars = ssVertical
+    TabOrder = 5
+    OnKeyDown = MemoKeyDown
+  end
+  object Label6: TLabel
+    Left = 698
+    Height = 17
+    Top = 96
+    Width = 58
+    Caption = 'Prioridade'
+    Font.Height = -12
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object edtPrioridade: TEditExt
+    Left = 698
+    Height = 29
+    Top = 113
+    Width = 32
+    Alignment = taCenter
+    Color = clWhite
+    Font.Height = -12
+    Font.Name = 'Sans'
+    MaxLength = 2
+    NumbersOnly = True
+    ParentFont = False
+    TabOrder = 4
+    Text = '2'
+    FocusColor = 14024703
+    NumDecimalPlaces = 0
+  end
+  object Label7: TLabel
+    Left = 9
+    Height = 17
+    Top = 208
+    Width = 277
+    Caption = 'Authorization (Basic usuario:senha, Bearer token)'
+  end
+  object edtAuthorization: TEditExt
+    Left = 9
+    Height = 29
+    Top = 226
+    Width = 308
+    MaxLength = 200
+    TabOrder = 6
+    FocusColor = 14024703
+  end
+  object Label8: TLabel
+    Left = 322
+    Height = 17
+    Top = 208
+    Width = 75
+    Caption = 'Header Key 1'
+  end
+  object edtHeaderKey1: TEditExt
+    Left = 322
+    Height = 29
+    Top = 226
+    Width = 106
+    MaxLength = 50
+    TabOrder = 7
+    FocusColor = 14024703
+  end
+  object Label9: TLabel
+    Left = 433
+    Height = 17
+    Top = 208
+    Width = 72
+    Caption = 'Header Val 1'
+  end
+  object edtHeaderVal1: TEditExt
+    Left = 433
+    Height = 29
+    Top = 226
+    Width = 106
+    MaxLength = 200
+    TabOrder = 8
+    FocusColor = 14024703
+  end
+  object Label10: TLabel
+    Left = 545
+    Height = 17
+    Top = 208
+    Width = 75
+    Caption = 'Header Key 2'
+  end
+  object edtHeaderKey2: TEditExt
+    Left = 545
+    Height = 29
+    Top = 226
+    Width = 106
+    MaxLength = 50
+    TabOrder = 9
+    FocusColor = 14024703
+  end
+  object Label11: TLabel
+    Left = 656
+    Height = 17
+    Top = 208
+    Width = 72
+    Caption = 'Header Val 2'
+  end
+  object edtHeaderVal2: TEditExt
+    Left = 656
+    Height = 29
+    Top = 226
+    Width = 106
+    MaxLength = 200
+    TabOrder = 10
+    FocusColor = 14024703
+  end
+  object Label12: TLabel
+    Left = 8
+    Height = 17
+    Top = 259
+    Width = 245
+    Caption = 'Descrição de Parâmetros do EndPoint  [F12]'
+  end
+  object edtParametros: TMemo
+    Left = 10
+    Height = 40
+    Top = 277
+    Width = 300
+    ScrollBars = ssVertical
+    TabOrder = 11
+    OnClick = edtParametrosClick
+    OnEnter = edtParametrosEnter
+    OnExit = edtParametrosExit
+    OnKeyDown = MemoKeyDown
+  end
+  object Label13: TLabel
+    Left = 9
+    Height = 17
+    Top = 322
+    Width = 110
+    Caption = 'Request Body  [F12]'
+  end
+  object edtBody: TMemo
+    Left = 9
+    Height = 116
+    Top = 340
+    Width = 303
+    Font.Height = -12
+    Font.Name = 'Monospace, Sans'
+    ParentFont = False
+    ScrollBars = ssBoth
+    TabOrder = 14
+    OnClick = edtBodyClick
+    OnEnter = edtBodyEnter
+    OnExit = edtBodyExit
+    OnKeyDown = MemoKeyDown
+  end
+  object Label14: TLabel
+    Left = 317
+    Height = 17
+    Top = 263
+    Width = 218
+    Caption = 'Response OK Code (200, 201)           [F1]'
+  end
+  object edtResponseOKCode: TEditExt
+    Left = 317
+    Height = 29
+    Top = 281
+    Width = 219
+    Alignment = taCenter
+    MaxLength = 3
+    NumbersOnly = True
+    TabOrder = 12
+    OnKeyDown = edtResponseOKCodeKeyDown
+    FocusColor = 14024703
+    NumDecimalPlaces = 0
+  end
+  object Label15: TLabel
+    Left = 318
+    Height = 17
+    Top = 322
+    Width = 161
+    Caption = 'Response OK Message  [F12]'
+  end
+  object edtResponseOKMessage: TMemo
+    Left = 318
+    Height = 116
+    Top = 340
+    Width = 219
+    Font.Height = -12
+    Font.Name = 'Monospace, Sans'
+    ParentFont = False
+    ScrollBars = ssBoth
+    TabOrder = 15
+    OnClick = edtResponseOKMessageClick
+    OnEnter = edtResponseOKMessageEnter
+    OnExit = edtResponseOKMessageExit
+    OnKeyDown = MemoKeyDown
+  end
+  object Label16: TLabel
+    Left = 543
+    Height = 17
+    Top = 263
+    Width = 216
+    Caption = 'Response Error Code (400, 500)      [F1]'
+  end
+  object edtResponseErrorCode: TEditExt
+    Left = 543
+    Height = 29
+    Top = 281
+    Width = 219
+    Alignment = taCenter
+    MaxLength = 3
+    NumbersOnly = True
+    TabOrder = 13
+    OnKeyDown = edtResponseErrorCodeKeyDown
+    FocusColor = 14024703
+    NumDecimalPlaces = 0
+  end
+  object Label17: TLabel
+    Left = 544
+    Height = 17
+    Top = 322
+    Width = 174
+    Caption = 'Response Error Message  [F12]'
+  end
+  object edtResponseErrorMessage: TMemo
+    Left = 544
+    Height = 116
+    Top = 340
+    Width = 219
+    Font.Height = -12
+    Font.Name = 'Monospace, Sans'
+    ParentFont = False
+    ScrollBars = ssBoth
+    TabOrder = 16
+    OnClick = edtResponseErrorMessageClick
+    OnEnter = edtResponseErrorMessageEnter
+    OnExit = edtResponseErrorMessageExit
+    OnKeyDown = MemoKeyDown
+  end
+  object spbNovo: TSpeedButton
+    Left = 480
+    Height = 36
+    Hint = 'Cadastrar novo EndPoint'
+    Top = 46
+    Width = 90
+    Caption = 'Novo'
+    Color = clWhite
+    Images = frmMain.imgIcones
+    ImageIndex = 4
+    OnClick = spbNovoClick
+    ShowHint = True
+    ParentShowHint = False
+  end
+  object spbSalvar: TSpeedButton
+    Left = 576
+    Height = 36
+    Hint = 'Salvar este EndPoint'
+    Top = 46
+    Width = 90
+    Caption = 'Salvar'
+    Color = clWhite
+    Images = frmMain.imgIcones
+    ImageIndex = 0
+    OnClick = spbSalvarClick
+    ShowHint = True
+    ParentShowHint = False
+  end
+  object spbExcluir: TSpeedButton
+    Left = 672
+    Height = 36
+    Hint = 'Excluir este EndPoint'
+    Top = 46
+    Width = 90
+    Caption = 'Excluir'
+    Color = clWhite
+    Images = frmMain.imgIcones
+    ImageIndex = 5
+    OnClick = spbExcluirClick
+    ShowHint = True
+    ParentShowHint = False
+  end
+  object dgEndpoints: TDBGrid
+    AnchorSideRight.Side = asrBottom
+    Left = 8
+    Height = 129
+    Top = 463
+    Width = 529
+    AlternateColor = 15655639
+    AutoEdit = False
+    Color = 15724527
+    Columns = <    
+      item
+        Alignment = taCenter
+        Color = clDefault
+        Font.Color = clBtnFace
+        Font.Height = -11
+        Font.Name = 'Sans'
+        Title.Alignment = taCenter
+        Title.Color = clNavy
+        Title.Caption = 'ID'
+        Width = 0
+        Visible = False
+        FieldName = 'iditem'
+      end    
+      item
+        Color = clDefault
+        Title.Color = 9900562
+        Title.Font.Color = clWhite
+        Title.Font.Height = -11
+        Title.Font.Name = 'Sans'
+        Title.Caption = 'ROTA'
+        Width = 150
+        FieldName = 'rota'
+      end    
+      item
+        Color = clDefault
+        Font.Color = clBlack
+        Font.Height = -11
+        Font.Name = 'Sans'
+        Title.Color = 9900562
+        Title.Font.Color = clWhite
+        Title.Font.Height = -11
+        Title.Font.Name = 'Sans'
+        Title.Caption = 'VERBO'
+        Width = 70
+        FieldName = 'metodo'
+      end    
+      item
+        Color = clDefault
+        Font.Color = clBlack
+        Font.Height = -11
+        Font.Name = 'Sans'
+        Title.Color = 9900562
+        Title.Font.Color = clWhite
+        Title.Font.Height = -11
+        Title.Font.Name = 'Sans'
+        Title.Caption = 'ENDPOINT'
+        Width = 207
+        FieldName = 'endpoint'
+      end    
+      item
+        Alignment = taCenter
+        Color = clDefault
+        Font.Color = clBlack
+        Font.Height = -11
+        Font.Name = 'Sans'
+        Title.Alignment = taCenter
+        Title.Color = 9900562
+        Title.Font.Color = clWhite
+        Title.Font.Height = -11
+        Title.Font.Name = 'Sans'
+        Title.Caption = 'PRIORIDADE'
+        Width = 80
+        FieldName = 'prioridade'
+      end>
+    DataSource = dsEndpoints
+    FixedCols = 0
+    Flat = True
+    Font.Color = clBlack
+    Font.Height = -11
+    Font.Name = 'Sans'
+    Options = [dgTitles, dgColumnResize, dgColumnMove, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgConfirmDelete, dgCancelOnExit]
+    ParentFont = False
+    ReadOnly = True
+    Scrollbars = ssVertical
+    TabOrder = 20
+    OnCellClick = dgEndpointsCellClick
+    OnPrepareCanvas = dgEndpointsPrepareCanvas
+  end
+  object Label18: TLabel
+    Left = 544
+    Height = 17
+    Top = 460
+    Width = 170
+    Caption = 'Descrição de Alterações  [F12]'
+  end
+  object edtAlteracoes: TMemo
+    Left = 544
+    Height = 116
+    Top = 478
+    Width = 219
+    Font.Height = -12
+    Font.Name = 'Monospace, Sans'
+    ParentFont = False
+    ScrollBars = ssBoth
+    TabOrder = 17
+    OnClick = edtAlteracoesClick
+    OnEnter = edtAlteracoesEnter
+    OnExit = edtAlteracoesExit
+    OnKeyDown = MemoKeyDown
+  end
+  object chkProducao: TCheckBox
+    Left = 288
+    Height = 21
+    Hint = 'Se estiver em produção, deve informar a descrição das alterações'
+    Top = 52
+    Width = 155
+    Caption = 'Alteração em Produção'
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 21
+  end
+  object zqEndpoints: TZQuery
+    Params = <>
+    Left = 232
+    Top = 507
+  end
+  object dsEndpoints: TDataSource
+    DataSet = zqEndpoints
+    Left = 324
+    Top = 507
+  end
+end

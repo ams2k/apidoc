@@ -1,0 +1,734 @@
+object frmMain: TfrmMain
+  Left = 394
+  Height = 626
+  Top = 250
+  Width = 914
+  BorderIcons = [biSystemMenu, biMinimize]
+  BorderStyle = bsSingle
+  Caption = 'API DOC'
+  ClientHeight = 626
+  ClientWidth = 914
+  Color = clWhite
+  Font.Name = 'Sans'
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnShow = FormShow
+  Position = poScreenCenter
+  object panTitulo: TPanel
+    AnchorSideRight.Side = asrBottom
+    Left = 0
+    Height = 42
+    Top = 0
+    Width = 914
+    Align = alTop
+    BevelOuter = bvNone
+    Caption = 'DOCUMENTAÇÃO DE API'
+    Color = 10177822
+    Font.Color = clWhite
+    Font.Height = -24
+    Font.Name = 'Sans'
+    Font.Style = [fsBold]
+    ParentBackground = False
+    ParentColor = False
+    ParentFont = False
+    TabOrder = 0
+  end
+  object panRodape: TPanel
+    AnchorSideRight.Side = asrBottom
+    Left = 0
+    Height = 46
+    Top = 580
+    Width = 914
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 46
+    ClientWidth = 914
+    Color = 10177822
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object lblAutor: TLabel
+      AnchorSideRight.Side = asrBottom
+      Left = 615
+      Height = 17
+      Top = 16
+      Width = 170
+      Alignment = taCenter
+      Anchors = [akTop, akRight]
+      Caption = '© Autor: Márcio - 27/03/2025'
+      Color = clWhite
+      Font.Color = clWhite
+      Font.Height = -12
+      Font.Name = 'Sans'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object spbConfigurarAPI: TSpeedButton
+      Left = 7
+      Height = 34
+      Hint = 'Criar ou Alterar API'
+      Top = 6
+      Width = 127
+      Caption = 'API'
+      Color = clWhite
+      Images = imgIcones
+      ImageIndex = 2
+      OnClick = spbConfigurarAPIClick
+      ShowHint = True
+      ParentShowHint = False
+    end
+    object spbAbrirApi: TSpeedButton
+      Left = 139
+      Height = 34
+      Hint = 'Abrir uma API Existente'
+      Top = 6
+      Width = 127
+      Caption = 'Abrir API'
+      Color = clWhite
+      Images = imgIcones
+      ImageIndex = 1
+      OnClick = spbAbrirApiClick
+      ShowHint = True
+      ParentShowHint = False
+    end
+    object spbGerarDocumento: TSpeedButton
+      Left = 271
+      Height = 34
+      Hint = 'Gerar a Documentação da API Selecionada'
+      Top = 6
+      Width = 171
+      Caption = 'Gerar Documento'
+      Color = clWhite
+      Images = imgIcones
+      ImageIndex = 9
+      OnClick = spbGerarDocumentoClick
+      ShowHint = True
+      ParentShowHint = False
+    end
+    object lblAutor1: TLabel
+      Left = 824
+      Height = 17
+      Top = 16
+      Width = 78
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = 'V. 1.2'
+      Color = clWhite
+      Font.Color = clWhite
+      Font.Height = -12
+      Font.Name = 'Sans'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object panApiEndPoint: TPanel
+    AnchorSideRight.Side = asrBottom
+    Left = 2
+    Height = 170
+    Top = 326
+    Width = 910
+    Align = alClient
+    Anchors = [akTop, akLeft, akRight]
+    BorderSpacing.Left = 2
+    BorderSpacing.Top = 2
+    BorderSpacing.Right = 2
+    BorderSpacing.Bottom = 2
+    BevelOuter = bvNone
+    ClientHeight = 170
+    ClientWidth = 910
+    Color = 11904921
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object lblApiEndPoint: TLabel
+      AnchorSideRight.Side = asrBottom
+      Left = 0
+      Height = 26
+      Top = 0
+      Width = 910
+      Align = alTop
+      Alignment = taCenter
+      AutoSize = False
+      Caption = 'ENDPOINT'
+      Color = 2025915
+      Font.Color = 14822116
+      Font.Height = 18
+      Font.Name = 'Sans'
+      Font.Style = [fsBold]
+      OptimalFill = True
+      ParentColor = False
+      ParentFont = False
+      Transparent = False
+    end
+    object spbEndPointNovo: TSpeedButton
+      Left = 804
+      Height = 34
+      Hint = 'Cadastrar Novo EndPoint'
+      Top = 30
+      Width = 47
+      Color = clWhite
+      Images = imgIcones
+      ImageIndex = 4
+      OnClick = spbEndPointNovoClick
+      ShowHint = True
+      ParentShowHint = False
+    end
+    object spbEndPointEditar: TSpeedButton
+      Left = 856
+      Height = 34
+      Hint = 'Alterar o EndPoint Selecionado'
+      Top = 30
+      Width = 47
+      Color = clWhite
+      Images = imgIcones
+      ImageIndex = 2
+      OnClick = spbEndPointEditarClick
+      ShowHint = True
+      ParentShowHint = False
+    end
+    object dgEndpoints: TDBGrid
+      AnchorSideRight.Side = asrBottom
+      Left = 5
+      Height = 129
+      Top = 32
+      Width = 781
+      AlternateColor = 15655639
+      AutoEdit = False
+      Color = 15724527
+      Columns = <      
+        item
+          Alignment = taCenter
+          Title.Alignment = taCenter
+          Title.Color = 9900562
+          Title.Font.Color = clWhite
+          Title.Font.Height = -11
+          Title.Caption = 'ID'
+          Visible = False
+          FieldName = 'idendpoint'
+        end      
+        item
+          Title.Color = 9900562
+          Title.Font.Color = clWhite
+          Title.Font.Height = -11
+          Title.Caption = 'ROTA'
+          Width = 150
+          FieldName = 'rota'
+        end      
+        item
+          Title.Color = 9900562
+          Title.Font.Color = clWhite
+          Title.Font.Height = -11
+          Title.Caption = 'VERBO'
+          Width = 70
+          FieldName = 'metodo'
+        end      
+        item
+          Title.Color = 9900562
+          Title.Font.Color = clWhite
+          Title.Font.Height = -11
+          Title.Caption = 'ENDPOINT'
+          Width = 207
+          FieldName = 'endpoint'
+        end      
+        item
+          Title.Color = 9900562
+          Title.Font.Color = clWhite
+          Title.Font.Height = -11
+          Title.Caption = 'DESCRIÇÃO'
+          Width = 252
+          FieldName = 'descricao'
+        end      
+        item
+          Alignment = taCenter
+          Title.Alignment = taCenter
+          Title.Color = 9900562
+          Title.Font.Color = clWhite
+          Title.Font.Height = -11
+          Title.Caption = 'PRIORIDADE'
+          Width = 80
+          FieldName = 'prioridade'
+        end>
+      FixedCols = 0
+      Flat = True
+      Font.Color = clBlack
+      Font.Height = -11
+      Font.Name = 'Sans'
+      Options = [dgTitles, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgConfirmDelete, dgCancelOnExit]
+      ParentFont = False
+      ReadOnly = True
+      Scrollbars = ssVertical
+      TabOrder = 0
+      OnCellClick = dgEndpointsCellClick
+      OnDrawColumnCell = OnDrawColumnCell
+      OnDrawColumnTitle = OnDrawColumnTitle
+      OnPrepareCanvas = dgEndpointsPrepareCanvas
+    end
+    object Label2: TLabel
+      Left = 788
+      Height = 13
+      Top = 121
+      Width = 101
+      Caption = 'PESQUISAR ENDPOINT'
+      Font.Height = -9
+      Font.Name = 'Sans'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object edtEndPointPesquisa: TEditExt
+      Left = 788
+      Height = 25
+      Top = 136
+      Width = 115
+      BorderStyle = bsNone
+      Font.Height = -9
+      Font.Name = 'Sans'
+      ParentFont = False
+      TabOrder = 1
+      OnChange = edtEndPointPesquisaChange
+      FocusColor = 14024703
+    end
+  end
+  object panApiRotas: TPanel
+    AnchorSideRight.Side = asrBottom
+    Left = 2
+    Height = 170
+    Top = 154
+    Width = 910
+    Align = alTop
+    BorderSpacing.Left = 2
+    BorderSpacing.Top = 2
+    BorderSpacing.Right = 2
+    BorderSpacing.Bottom = 2
+    BevelOuter = bvNone
+    ClientHeight = 170
+    ClientWidth = 910
+    Color = 11904921
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 3
+    object spbRotaNova: TSpeedButton
+      Left = 804
+      Height = 34
+      Hint = 'Cadastrar Nova Rota'
+      Top = 30
+      Width = 47
+      Color = clWhite
+      Images = imgIcones
+      ImageIndex = 4
+      OnClick = spbRotaNovaClick
+      ShowHint = True
+      ParentShowHint = False
+    end
+    object lblApiRota: TLabel
+      AnchorSideRight.Side = asrBottom
+      Left = 0
+      Height = 26
+      Top = 0
+      Width = 910
+      Align = alTop
+      Alignment = taCenter
+      AutoSize = False
+      Caption = 'ROTA'
+      Color = 2025915
+      Font.Color = 14822116
+      Font.Height = 18
+      Font.Name = 'Sans'
+      Font.Style = [fsBold]
+      OptimalFill = True
+      ParentColor = False
+      ParentFont = False
+      Transparent = False
+    end
+    object spbRotaEditar: TSpeedButton
+      Left = 856
+      Height = 34
+      Hint = 'Alterar a Rota Selecionada'
+      Top = 30
+      Width = 47
+      Color = clWhite
+      Images = imgIcones
+      ImageIndex = 2
+      OnClick = spbRotaEditarClick
+      ShowHint = True
+      ParentShowHint = False
+    end
+    object dgRotas: TDBGrid
+      AnchorSideRight.Side = asrBottom
+      Left = 5
+      Height = 129
+      Top = 31
+      Width = 778
+      AlternateColor = 15655639
+      AutoEdit = False
+      Color = 15724527
+      Columns = <      
+        item
+          Alignment = taCenter
+          Title.Alignment = taCenter
+          Title.Color = clNavy
+          Title.Caption = 'ID'
+          Width = 0
+          Visible = False
+          FieldName = 'idrota'
+        end      
+        item
+          Title.Color = clNavy
+          Title.Caption = 'IDAPI'
+          Visible = False
+          FieldName = 'idapi'
+        end      
+        item
+          Title.Color = 9900562
+          Title.Font.Color = clWhite
+          Title.Font.Height = -11
+          Title.Caption = 'NOME DA API'
+          Width = 196
+          FieldName = 'nome'
+        end      
+        item
+          Title.Color = 9900562
+          Title.Font.Color = clWhite
+          Title.Font.Height = -11
+          Title.Caption = 'NOME DA ROTA'
+          Width = 200
+          FieldName = 'rota'
+        end      
+        item
+          Title.Color = 9900562
+          Title.Font.Color = clWhite
+          Title.Font.Height = -11
+          Title.Caption = 'DESCRIÇÃO'
+          Width = 200
+          FieldName = 'descricao'
+        end      
+        item
+          Alignment = taCenter
+          Title.Alignment = taCenter
+          Title.Color = 9900562
+          Title.Font.Color = clWhite
+          Title.Font.Height = -11
+          Title.Caption = 'PRIORIDADE'
+          Width = 80
+          FieldName = 'prioridade'
+        end      
+        item
+          Alignment = taCenter
+          Title.Alignment = taCenter
+          Title.Color = 9900562
+          Title.Font.Color = clWhite
+          Title.Font.Height = -11
+          Title.Caption = 'ENDPOINTS'
+          Width = 80
+          FieldName = 'qde'
+        end>
+      FixedCols = 0
+      Flat = True
+      Font.Color = clBlack
+      Font.Height = -11
+      Font.Name = 'Sans'
+      Options = [dgTitles, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgConfirmDelete, dgCancelOnExit]
+      ParentFont = False
+      ReadOnly = True
+      Scrollbars = ssVertical
+      TabOrder = 0
+      OnCellClick = dgRotasCellClick
+      OnDrawColumnCell = OnDrawColumnCell
+      OnDrawColumnTitle = OnDrawColumnTitle
+      OnPrepareCanvas = dgRotasPrepareCanvas
+    end
+    object edtRotaPesquisa: TEditExt
+      Left = 788
+      Height = 25
+      Top = 135
+      Width = 115
+      AutoSelect = False
+      BorderStyle = bsNone
+      Font.Height = -9
+      Font.Name = 'Sans'
+      ParentFont = False
+      TabOrder = 1
+      OnChange = edtRotaPesquisaChange
+      FocusColor = 14024703
+    end
+    object Label1: TLabel
+      Left = 788
+      Height = 13
+      Top = 120
+      Width = 77
+      Caption = 'PESQUISAR ROTA'
+      Font.Height = -9
+      Font.Name = 'Sans'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+  end
+  object panApiInfo: TPanel
+    AnchorSideRight.Side = asrBottom
+    Left = 2
+    Height = 108
+    Top = 44
+    Width = 910
+    Align = alTop
+    BorderSpacing.Left = 2
+    BorderSpacing.Top = 2
+    BorderSpacing.Right = 2
+    BorderSpacing.Bottom = 2
+    BevelOuter = bvNone
+    ClientHeight = 108
+    ClientWidth = 910
+    Color = 11904921
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 4
+    object lblApiTitulo1: TLabel
+      AnchorSideRight.Side = asrBottom
+      Left = 4
+      Height = 32
+      Top = 26
+      Width = 906
+      Alignment = taCenter
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = 'TÍTULO 1'
+      Font.Color = clBlue
+      Font.Height = -19
+      Font.Name = 'Sans'
+      ParentFont = False
+    end
+    object lblApiNome: TLabel
+      AnchorSideRight.Side = asrBottom
+      Left = 0
+      Height = 26
+      Top = 0
+      Width = 910
+      Align = alTop
+      Alignment = taCenter
+      AutoSize = False
+      Caption = 'API - NOME'
+      Color = 15322910
+      Font.Color = 14822116
+      Font.Height = 18
+      Font.Name = 'Sans'
+      Font.Style = [fsBold]
+      OptimalFill = True
+      ParentColor = False
+      ParentFont = False
+      Transparent = False
+    end
+    object lblApiTitulo2: TLabel
+      AnchorSideRight.Side = asrBottom
+      Left = 1
+      Height = 30
+      Top = 57
+      Width = 912
+      Alignment = taCenter
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = 'TÍTULO 2'
+      Font.Color = clBlue
+      Font.Height = -16
+      Font.Name = 'Sans'
+      ParentFont = False
+    end
+    object lblApiTitulo3: TLabel
+      AnchorSideRight.Side = asrBottom
+      Left = 0
+      Height = 22
+      Top = 85
+      Width = 912
+      Alignment = taCenter
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = 'TÍTULO 3'
+      Font.Color = clBlue
+      Font.Height = -13
+      Font.Name = 'Sans'
+      ParentFont = False
+    end
+  end
+  object panApiRodape: TPanel
+    AnchorSideRight.Side = asrBottom
+    Left = 2
+    Height = 80
+    Top = 498
+    Width = 910
+    Align = alBottom
+    BorderSpacing.Left = 2
+    BorderSpacing.Top = 2
+    BorderSpacing.Right = 2
+    BorderSpacing.Bottom = 2
+    BevelOuter = bvNone
+    ClientHeight = 80
+    ClientWidth = 910
+    Color = 11904921
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 5
+    object lblApiRodapeTitulo: TLabel
+      AnchorSideRight.Side = asrBottom
+      Left = 0
+      Height = 26
+      Top = 0
+      Width = 910
+      Align = alTop
+      Alignment = taCenter
+      AutoSize = False
+      Caption = 'RODAPÉ'
+      Color = 15322910
+      Font.Color = 14822116
+      Font.Height = 18
+      Font.Name = 'Sans'
+      Font.Style = [fsBold]
+      OptimalFill = True
+      ParentColor = False
+      ParentFont = False
+      Transparent = False
+    end
+    object lblApiRodapeTitulo1: TLabel
+      AnchorSideRight.Side = asrBottom
+      Left = 1
+      Height = 30
+      Top = 27
+      Width = 912
+      Alignment = taCenter
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = 'TÍTULO 1'
+      Font.Color = clBlue
+      Font.Height = -16
+      Font.Name = 'Sans'
+      ParentFont = False
+    end
+    object lblApiRodapeTitulo2: TLabel
+      AnchorSideRight.Side = asrBottom
+      Left = 0
+      Height = 24
+      Top = 57
+      Width = 912
+      Alignment = taCenter
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = False
+      Caption = 'TÍTULO 2'
+      Font.Color = clBlue
+      Font.Height = -13
+      Font.Name = 'Sans'
+      ParentFont = False
+    end
+  end
+  object imgIcones: TImageList
+    Left = 36
+    Top = 88
+    Bitmap = {
+      4C7A0A0000001000000010000000660D00000000000078DAED9A0958535716C7
+      E32C9D19EB4C475BAD536D6DD55AADB68CA295412D881111AC83307541AD7554
+      5C6AA9E3D8DAA26845A68342B1208161D1081A41D9914505D93721200534EC88
+      81B045020102A2C97FEEBD34142444E2ECDFF47DDFFFCBCBBDE777CEB9E79EF7
+      F29E989292C249F937ABBEBE1EDE974FE169D8D0B84B98F397D130DC371D55D5
+      553AF9700E3C0AC3E017B0E2883E6EE514EBC49E0874C49E6233583A1A212FB3
+      5027D6F7823782E4EED8ECBE1A4989693AB101023ED2BBAFC02E6413822E5ED2
+      89A5F6A9EDD1B0CFDF0617579761595A477E881FCE06FB41269331BBA4842444
+      550AF0D7B63DD8E3B0436BDCFD277723AD3B12F9DD2908083D03BABFA7AF3BC3
+      1DFB6079D218B76F9769E5CB2BCAB0F66F2638D1B51387526DB1D9D10AC7F101
+      96C5CCC0057ED088D61C121582D9D11CACA89C8835B533605EFD1A76386CD1A9
+      5EC65FBF81B9251CE8D77330D365B4CEFB4C7BFAB7F11CCCF278064E278EEBDC
+      DFB4F6368757B37D56EFC3BF5AC31D9E1EA7A678797EC3F7E6B9CBBC791EE893
+      BB8C8ED1398E96C3F5E45FF5DC5C4FC83233D2D0D1D181DEDE5E267A4EC7E81C
+      B5D1C43A391E9DF295D33199587C0FB937737060FF3E6CDDB289899ED3313A47
+      6DA8EDE3BCC3A1CFF9D7AEC6E326B1FB64F736640579A2F5DB5434654422D5EB
+      081B4B4B4D41745404A8EDE33C8921934AA5F8F2E861E4459C45677531A42997
+      D114EB0771881B524F7F81A30EF6A8A9A9A6F9C834F0686F6FC7E79FED474B76
+      0C24975D07A996F8A0731289047BF7ECC2E3FC4764ACB5B595C5684C140CE1A5
+      B9F170753ACAF8ED7FFC7008BF71C37A595555253CBEF91A2589E16849BE8486
+      481E9AE2CF427E3B1BA2CC0436476DA8EDE3BCF51A4BBE9FAF2FAB33CFFD6B54
+      1664A1A7598C07F71B505D246463748EDA50DB7ED0D6EFB99FEFE0DDB2DCBA07
+      EF5B5B21273B1BC2BC5CF0CFF82290EF07D237EC9C8ED13973B315B255E62BA7
+      A859CE0E9F5B0B4F45C366CB87F0F5F1C17B1616F07077474545055B2B153DA7
+      634B8D8C645C93A57A03D905BE69581D2BC29B0E0130E2AEC0DC25CB606860C0
+      FFDDC285328377DE01153DA7638B0D0DBFEF9B01EC54E7588C3D180C3D970870
+      4C3FBAC519C9F1E169D902EF24CCF6481CCC2EDFF5DC88F88D2E7A9CB5C7657A
+      6E577467D587A5BD1EC762BFECA9D8271CCB978B9F3533935458583466AD5AD5
+      345557DED9B956C0E5DEC38A15F530376FE8B2B068DA36525620ECD950DF24C3
+      952B75B0B4AC85A9691D56AE9480E412457219A58D7DEB72CF845917BB9ADEBB
+      D00C616933E99D167CF18518CB97DF8399597D97B979E3046DFC9B418AE8A9FC
+      564CFA5B032678DC8567FC3DD4495A1013D38265CB6A0F6863670729B64F0F68
+      C3649F46BCE4558FF1EE773199F8B139578B02517D1EB9178ED61277EA8CC0F6
+      AE9709FB8A6F13267A8A31C95BC2F8091EB51DC4D72BC3AEF962E7A837CECBB3
+      A7F8353396FAF80DAF0E53FC5B581E84B7D19637610FBF7A464AB806D0B553E6
+      35F6BD91E611A68D0DCEEF9E4B985ECABC1ED8CE62BE4A457892BF98F063B5F1
+      8F1E3D3A2612776143481B5E27B5A3DCF47332B60EE2D3EC49BD42781FFA1B23
+      9377E374721B480DF1DAD9FB34778F91F49A52A94CA57C777737BABABA9051DA
+      0E93809652B287A347C287858515D1E71ECACBE5727ABF0A1689445346DAEB73
+      E6CC51191B1BA3A8A828A9B4B474BE2ED7D8AC59B39E9F3D7B761AF95CA2EBF5
+      9971FB2E5EDFEE86973639E3AAB04CE7670ECA8DDE7D11CF7E1C82D16BBE4442
+      41854E3EC6AD73C298FDD178CE3E91F9A0B9D071878C7C48153D4FF4F54D6426
+      7EB5C185F154F47CAE7F18382EFEB8231DD933D41E5E34D4798C720E807E7812
+      66096291266E18F15A8E44A5B1984B6FE4E360750B5EB18BC6248BCB78FB7C14
+      9C6F7E8BE6AEEE617D09EE5462B47B007E9F538A5D9552E87F9C835F4E0AC11F
+      A344D85FD98C95C90518EB79015BAFA6432CEF1CE2E75C49395EF40EC2DCE01B
+      98699E80970DAE626BA902DB9A95F848AA8443AB12CECD3DCC0F8DB3293E0D89
+      B5F543FCCC348DC4046E389C9A1F32CE49D6C75B3529C1AD7F881DE20EB636EA
+      87D687C61C94C7AD7218C665E124E1B6B6F489B28B254ABC59D18189850DF875
+      66255615D76167C9BD213C5D1B1DA33C65A8F4AA1598266AC50BF9F5F8497A05
+      93D51D09E6C765635D6CCA9035CC0988C4FAFC4A9896DF67F128F7B38CCA7ED1
+      D8749ED653532D695DA6F2C3B1B7BC91E5AA8E393E8B3C2F891AB02EE70E63B5
+      F58661702CABC396D206CCC8AD61313F2E6B6039D3F53DA92F69DF533BDA0F1B
+      8B6B194763D2F56AEBA381AA6E933346DD37F4FBBFF31DBF5C2CF14969050A9B
+      E5C2A7E1E3CA243ED36254F0AA04BD97FAE8C28ACACA6DC325C0442F153ECE03
+      6ED7E9C6271797D96EC951E1191F607AAC0AD7A5407979B9ED70F625A5E5B615
+      5D40469B0A712D2A9C2857616AB80A9C24157E1EA1C2FA4C152E35A87055AA42
+      661BC9E7DEF7F9E4E7E7EBDF7F08EC2A26CC15159E8F5482739E280AE0941025
+      133F412AFC285489E7A35478FB5A9F0FBA46B58F0251B9EDA92A60EC5962EB4B
+      446C38E984CD1DA018A2532ABC9FA602CDB5ECB1F5D4921AF36A097791C624FA
+      7680480D3961C0CA1B409174F8FDECE8900B6DB2A80FA21CC21412E51391BC67
+      92F564C8A1B507C9FBA1D05544EC05AABE9C294BFD5C01D6921A363DD0CEB713
+      FEB322C25E20F58BFE2E8F60A2AB2A9890758B3AB4F3527987706701B1F75161
+      D40515F4929418174ABE7B036F4502A9AD2AAD7C5D5B87F0F799C05412DBA306
+      A8EE0612EFAB609AA6C4AF2294B854AF9D17CB3A84E7EA819B647F694FD1B13C
+      D21F7564DD67EAA82FD0776861CA7FE0DFECFEDB151474193C5E208442E1B035
+      76750D84B3B3FFB0F37CFE658484A42334347A904D7575153C3DC3616BEBC362
+      68CB83FA888FAF00FDA4DF693E3C5E129C9C62E043DE6B47B2169AE7F5EB721C
+      3EEC4718211C1D33E0E6E6A2D3FD9BE62A1080BCF388606F6FAF134B73B6B34B
+      838303B07DBB8CAD7BA42CADD5A64D618401B8DC63303212124970FCF8F911F9
+      B0B2F2808DCD03E8EBFBB0BDA4DCB4699578E18570C4C5DDC093D6FCD39F2662
+      CC98E041F59A33C7191C8E90F87024BF259A7FB7692C0EE720513C4C4CECD0D9
+      791F83E75C898EE1FCF960688B3F6E9C0D9293E387D81C3BE68D83071D219536
+      6ABF0788ABF0C3F54C7EFF9D36E3C28EF94CF45C579E7292FC38267AFEDFCE0F
+      5CAF5A03F981D2540F3ADE589CD22F35AB499AF251C7AB88F31CA4B2B0AF9844
+      171D98EE26F135F29AF257B323C97FB87CD4FCD3D6FF1FE59F76FFFFD1FEFD41
+      FFBFF7BB27E97FE5FAD725FF1FF41F13FE59422E79C9DCA707389A003EE40130
+      DD0F50B48F9C9793179CECB03EF68801E0B408E0AD7BBA5CA80FFB057D223EB5
+      D93AA7D660CDC542AC12DCC2E6B0125CAF2079A40AFAD64275D96958D62F478C
+      438995A8EAED45736B1360AB4F1E9A670EAFC2D441FC0701F9C86896339EEA6E
+      D33DF47CB61CB0993A484D9BDF46726CDC90F8E66EE928E8E919A4A2F656B43A
+      AE03AC5F66A2FE9245A5CCF6719EEB94840C458F46DDF3B043BDCB4E64CADBD9
+      776A3B8477B886984E05D3A93B8DAC8E2BCF156815ADB35FAE98F1CB3E8B8557
+      A38269A56736CAA45D501F72220951C577F221221D86B33DBDCC96F2267651B0
+      AFEAC12779F7614BDE952893A85041D0A982BF5C09AF3625DCEE2BE1D4DC8B3D
+      E97538207980ED8552664B79E35DA1D852D40BEBD01A1CBC54C45835F355F343
+      1C91F432EDABEDC5E684BBD85AA380654C154E86B1FF3F02A3ADC130CDEA85B1
+      5B1E9C92ABE04FE20E6476D7F46963690FE3D688BA60E27E139169EC391F567B
+      C3314FD008C39D11706F94E35093721043B5BAB80766850A7023AA609CDAC872
+      6E2475A27C48DC1D8E81351F2395F18640442494F5EF9FFAEF00E3274DFCC51F
+      7C3F0F3D9A77F1E1B6F093F906BBADFEFCD28C57278D7971EC28B546FF728CC6
+      BF21186C59B5F5585E90C2B530026AB97CF7E95618D9AF3FA7FA352FB0E29AFF
+      F8273F1EC4FF29C5B75445F6AD4EDE82C2FA728D9292FB88ACA7137FB8EE8CA5
+      FB6DBE18C81FCE158869BF045C0BC381AF1C34EA7A4106140F7B705C78096B03
+      1D9235F1D7880D2FE49C4609AB6E337E5B9207161D58EFA689CFAB2C41685ABC
+      469535D4327ED91507CC5BBBDC5A137F3A2A105B0E7E840F3428222791F12684
+      7F65E6B49707F29F66F1192FEF55A0AE53AA518A470F18BF36C14532909D3865
+      F2AF3FB871AAFF9AAB9137C1E556388E650BF025D1C04F87AC40AC0A3BD2B6D4
+      794722F7C4CEA0C973DFD07BCB6C117743826B3FBFFE9223E62F5A8879F3E6E1
+      1D73632C5C6F86F9EFFE0E867BAC41FA040B2DB958B06C31E62F36C09A0B871A
+      17ED5F676F93F835631F4189656EBBC9BBBF3E9391AB2D8CBCF662A1B5298CFD
+      F761E9B93F61F1A14D30B03167F35CF7BDB0F0DC177320EB2CE3955061B9C75E
+      32370F0BB88B614CD8775D6CB1C47E1396387E08FD771660F1A71B604072A2FC
+      0AAF4F54FBD2FC6A1D7205FDF9F38A62590C43BBF787EA93EFCF971CDE0CD3BF
+      D8F2ACFD3E8FB24DE161E0D1D2DD8EBB1DCD4354D25A8BF77C0FDC7875DE2C83
+      6973DF9C4EEB4FAEA9678C3EDDE8E87C2B54E95F7A1D6A9D294DE8973FFD1425
+      C03E2B40F1DBD5C6AB345D83E4FA1DF7EC8B6327533D3769FCE419EFCE5BF4EE
+      E1CDBC5D89A71BECD27DC13DB98B3FEEC5F143FE6FC0DF017FBEDFC4
+    }
+  end
+end

@@ -1,0 +1,384 @@
+object frmApiInfo: TfrmApiInfo
+  Left = 417
+  Height = 637
+  Top = 250
+  Width = 750
+  BorderIcons = [biSystemMenu, biMinimize]
+  BorderStyle = bsSingle
+  Caption = 'Informações da API'
+  ClientHeight = 637
+  ClientWidth = 750
+  Color = 11904921
+  Font.Name = 'Sans'
+  OnCreate = FormCreate
+  OnShow = FormShow
+  Position = poMainFormCenter
+  object panTitulo: TPanel
+    Left = 0
+    Height = 42
+    Top = 0
+    Width = 750
+    Align = alTop
+    BevelOuter = bvNone
+    BorderStyle = bsSingle
+    Caption = 'INFORMAÇÕES DA API'
+    Color = 10177822
+    Font.Color = clWhite
+    Font.Height = -24
+    Font.Name = 'Sans'
+    Font.Style = [fsBold]
+    ParentBackground = False
+    ParentColor = False
+    ParentFont = False
+    TabOrder = 0
+  end
+  object panApi: TPanel
+    Left = 0
+    Height = 595
+    Top = 42
+    Width = 750
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 595
+    ClientWidth = 750
+    Color = 11904921
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object Label1: TLabel
+      Left = 5
+      Height = 17
+      Top = 5
+      Width = 73
+      Caption = 'Nome da API'
+      Font.Height = -12
+      Font.Name = 'Sans'
+      ParentFont = False
+    end
+    object edtApiNome: TEditExt
+      Left = 5
+      Height = 29
+      Top = 22
+      Width = 280
+      AutoSelect = False
+      Color = clWhite
+      Font.Height = -12
+      Font.Name = 'Sans'
+      MaxLength = 200
+      ParentFont = False
+      TabOrder = 0
+      FocusColor = 14024703
+    end
+    object Label2: TLabel
+      Left = 5
+      Height = 17
+      Top = 54
+      Width = 131
+      Caption = 'Descrição Breve da API'
+      Font.Height = -12
+      Font.Name = 'Sans'
+      ParentFont = False
+    end
+    object edtApiDescricao: TEditExt
+      Left = 5
+      Height = 29
+      Top = 71
+      Width = 567
+      AutoSelect = False
+      Font.Height = -12
+      Font.Name = 'Sans'
+      MaxLength = 500
+      ParentFont = False
+      TabOrder = 2
+      FocusColor = 14024703
+    end
+    object Label4: TLabel
+      Left = 292
+      Height = 17
+      Top = 5
+      Width = 217
+      Caption = 'Prefixo dos EndPoints da API (opcional)'
+      Font.Height = -12
+      Font.Name = 'Sans'
+      ParentFont = False
+    end
+    object edtApiPrefixo: TEditExt
+      Left = 292
+      Height = 29
+      Top = 22
+      Width = 280
+      AutoSelect = False
+      Font.Height = -12
+      Font.Name = 'Sans'
+      MaxLength = 100
+      ParentFont = False
+      TabOrder = 1
+      FocusColor = 14024703
+    end
+    object Label8: TLabel
+      Left = 5
+      Height = 17
+      Top = 493
+      Width = 41
+      Caption = 'Título 1'
+      Font.Height = -12
+      Font.Name = 'Sans'
+      ParentFont = False
+    end
+    object edtApiFooter1: TEditExt
+      Left = 5
+      Height = 29
+      Top = 510
+      Width = 567
+      AutoSelect = False
+      Color = clWhite
+      Font.Height = -12
+      Font.Name = 'Sans'
+      ParentFont = False
+      TabOrder = 9
+      FocusColor = 14024703
+    end
+    object Label9: TLabel
+      Left = 5
+      Height = 17
+      Top = 541
+      Width = 41
+      Caption = 'Título 2'
+      Font.Height = -12
+      Font.Name = 'Sans'
+      ParentFont = False
+    end
+    object edtApiFooter2: TEditExt
+      Left = 5
+      Height = 29
+      Top = 559
+      Width = 567
+      AutoSelect = False
+      Font.Height = -12
+      Font.Name = 'Sans'
+      ParentFont = False
+      TabOrder = 10
+      FocusColor = 14024703
+    end
+    object Label3: TLabel
+      Left = 5
+      Height = 17
+      Top = 128
+      Width = 41
+      Caption = 'Título 1'
+      Font.Height = -12
+      Font.Name = 'Sans'
+      ParentFont = False
+    end
+    object edtApiHeader1: TEditExt
+      Left = 5
+      Height = 29
+      Top = 145
+      Width = 567
+      AutoSelect = False
+      Color = clWhite
+      Font.Height = -12
+      Font.Name = 'Sans'
+      ParentFont = False
+      TabOrder = 3
+      FocusColor = 14024703
+    end
+    object Label5: TLabel
+      Left = 5
+      Height = 17
+      Top = 177
+      Width = 41
+      Caption = 'Título 2'
+      Font.Height = -12
+      Font.Name = 'Sans'
+      ParentFont = False
+    end
+    object edtApiHeader2: TEditExt
+      Left = 5
+      Height = 29
+      Top = 194
+      Width = 566
+      AutoSelect = False
+      Font.Height = -12
+      Font.Name = 'Sans'
+      ParentFont = False
+      TabOrder = 4
+      FocusColor = 14024703
+    end
+    object Label6: TLabel
+      Left = 5
+      Height = 17
+      Top = 225
+      Width = 41
+      Caption = 'Título 3'
+      Font.Height = -12
+      Font.Name = 'Sans'
+      ParentFont = False
+    end
+    object edtApiHeader3: TEditExt
+      Left = 5
+      Height = 29
+      Top = 242
+      Width = 566
+      AutoSelect = False
+      Font.Height = -12
+      Font.Name = 'Sans'
+      ParentFont = False
+      TabOrder = 5
+      FocusColor = 14024703
+    end
+    object Label7: TLabel
+      Left = 5
+      Height = 17
+      Top = 322
+      Width = 236
+      Caption = 'Visão Geral da API (conteúdo Html)    [F12]'
+      Font.Height = -12
+      Font.Name = 'Sans'
+      ParentFont = False
+    end
+    object edtApiVisaoGeral: TMemo
+      Left = 5
+      Height = 132
+      Top = 340
+      Width = 567
+      Font.Height = -12
+      Font.Name = 'Sans'
+      ParentFont = False
+      ScrollBars = ssBoth
+      TabOrder = 8
+      OnClick = edtApiVisaoGeralClick
+      OnEnter = edtApiVisaoGeralEnter
+      OnExit = edtApiVisaoGeralExit
+    end
+    object DividerBevel1: TDividerBevel
+      Left = 5
+      Height = 17
+      Top = 108
+      Width = 567
+      Caption = 'Header da API'
+      Font.Height = -12
+      ParentFont = False
+    end
+    object DividerBevel2: TDividerBevel
+      Left = 5
+      Height = 17
+      Top = 476
+      Width = 567
+      Caption = 'Footer da API'
+      Font.Height = -12
+      ParentFont = False
+    end
+    object spbNovo: TSpeedButton
+      Left = 588
+      Height = 42
+      Hint = 'Cadastrar nova API'
+      Top = 71
+      Width = 155
+      Caption = 'Nova'
+      Color = clWhite
+      Images = frmMain.imgIcones
+      ImageIndex = 4
+      OnClick = spbNovoClick
+      ShowHint = True
+      ParentShowHint = False
+    end
+    object edtApiID: TEdit
+      Left = 580
+      Height = 31
+      Top = 8
+      Width = 32
+      Color = 9368820
+      TabOrder = 11
+      Visible = False
+    end
+    object spbSalvar: TSpeedButton
+      Left = 588
+      Height = 42
+      Hint = 'Salvar esta API'
+      Top = 123
+      Width = 155
+      Caption = 'Salvar'
+      Color = clWhite
+      Images = frmMain.imgIcones
+      ImageIndex = 0
+      OnClick = spbSalvarClick
+      ShowHint = True
+      ParentShowHint = False
+    end
+    object spbExcluir: TSpeedButton
+      Left = 588
+      Height = 42
+      Hint = 'Excluir esta API'
+      Top = 175
+      Width = 155
+      Caption = 'Excluir'
+      Color = clWhite
+      Images = frmMain.imgIcones
+      ImageIndex = 5
+      OnClick = spbExcluirClick
+      ShowHint = True
+      ParentShowHint = False
+    end
+    object spbProcurar: TSpeedButton
+      Left = 588
+      Height = 42
+      Hint = 'Procurar por uma Api'
+      Top = 225
+      Width = 155
+      Caption = 'Procurar'
+      Color = clWhite
+      Images = frmMain.imgIcones
+      ImageIndex = 1
+      OnClick = spbProcurarClick
+      ShowHint = True
+      ParentShowHint = False
+    end
+    object Label10: TLabel
+      Left = 5
+      Height = 17
+      Top = 273
+      Width = 244
+      Caption = 'URL da Logo (opcional) - [ 128px por 128px ]'
+      Font.Height = -12
+      Font.Name = 'Sans'
+      ParentFont = False
+    end
+    object edtApiUrlLogo: TEditExt
+      Left = 5
+      Height = 29
+      Top = 290
+      Width = 280
+      AutoSelect = False
+      Font.Height = -12
+      Font.Name = 'Sans'
+      MaxLength = 300
+      ParentFont = False
+      TabOrder = 6
+      FocusColor = 14024703
+    end
+    object Label11: TLabel
+      Left = 292
+      Height = 17
+      Top = 273
+      Width = 240
+      Caption = 'Host da API  (Ex: https://192.168.1.15:9015)'
+      Font.Height = -12
+      Font.Name = 'Sans'
+      ParentFont = False
+    end
+    object edtApiHost: TEditExt
+      Left = 292
+      Height = 29
+      Top = 290
+      Width = 280
+      AutoSelect = False
+      Font.Height = -12
+      Font.Name = 'Sans'
+      MaxLength = 100
+      ParentFont = False
+      TabOrder = 7
+      FocusColor = 14024703
+    end
+  end
+end

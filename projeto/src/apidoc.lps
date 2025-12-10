@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectSession>
+    <Version Value="12"/>
+    <BuildModes Active="Linux"/>
+    <Units>
+      <Unit>
+        <Filename Value="apidoc.lpr"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos Y="28"/>
+        <UsageCount Value="158"/>
+      </Unit>
+      <Unit>
+        <Filename Value="views/view.main.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmMain"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="View.Main"/>
+        <CursorPos X="16"/>
+        <UsageCount Value="158"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="datamodule/dm.bancodados.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="DMBancoDados"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="DataModule"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="123"/>
+        <CursorPos X="109" Y="154"/>
+        <UsageCount Value="158"/>
+      </Unit>
+      <Unit>
+        <Filename Value="services/service.apiinfo.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="Service.ApiInfo"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="214"/>
+        <CursorPos X="56" Y="71"/>
+        <UsageCount Value="156"/>
+      </Unit>
+      <Unit>
+        <Filename Value="services/service.apirotas.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="Service.ApiRotas"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="192"/>
+        <CursorPos X="49" Y="195"/>
+        <UsageCount Value="154"/>
+      </Unit>
+      <Unit>
+        <Filename Value="services/service.apiendpoints.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="Service.ApiEndPoints"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="39"/>
+        <CursorPos X="32" Y="162"/>
+        <UsageCount Value="154"/>
+      </Unit>
+      <Unit>
+        <Filename Value="services/service.apihtml.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="Service.ApiHtml"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="586"/>
+        <CursorPos Y="598"/>
+        <UsageCount Value="149"/>
+      </Unit>
+      <Unit>
+        <Filename Value="views/view.apiinfo.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmApiInfo"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="View.ApiInfo"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="206"/>
+        <CursorPos X="3" Y="233"/>
+        <UsageCount Value="131"/>
+      </Unit>
+      <Unit>
+        <Filename Value="views/view.apilista.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmApiLista"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="View.ApiLista"/>
+        <EditorIndex Value="5"/>
+        <TopLine Value="44"/>
+        <CursorPos Y="72"/>
+        <UsageCount Value="128"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="util/util.config.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="Util.Config"/>
+        <EditorIndex Value="2"/>
+        <TopLine Value="348"/>
+        <CursorPos X="18" Y="356"/>
+        <UsageCount Value="127"/>
+        <Loaded Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="util/comboboxitemdata.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="ComboBoxItemData"/>
+        <EditorIndex Value="-1"/>
+        <WindowIndex Value="-1"/>
+        <TopLine Value="-1"/>
+        <CursorPos X="-1" Y="-1"/>
+        <UsageCount Value="126"/>
+      </Unit>
+      <Unit>
+        <Filename Value="views/view.apiendpoints.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmApiEndPoints"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="View.ApiEndPoints"/>
+        <EditorIndex Value="3"/>
+        <TopLine Value="188"/>
+        <CursorPos Y="216"/>
+        <UsageCount Value="92"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="views/view.apirotas.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmApiRotas"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="View.ApiRotas"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="121"/>
+        <CursorPos Y="124"/>
+        <UsageCount Value="120"/>
+      </Unit>
+      <Unit>
+        <Filename Value="views/view.memo.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmMemo"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="View.Memo"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="34" Y="3"/>
+        <UsageCount Value="105"/>
+      </Unit>
+      <Unit>
+        <Filename Value="views/view.responsecodehelp.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmResponseCode"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="View.ResponseCodeHelp"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="3"/>
+        <CursorPos X="19" Y="16"/>
+        <UsageCount Value="95"/>
+      </Unit>
+      <Unit>
+        <Filename Value="services/service.apiresponses.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="Service.ApiResponses"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="59"/>
+        <CursorPos X="41" Y="86"/>
+        <UsageCount Value="81"/>
+      </Unit>
+      <Unit>
+        <Filename Value="views/view.apiresponses.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmApiResponse"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="View.ApiResponses"/>
+        <EditorIndex Value="4"/>
+        <CursorPos X="30" Y="10"/>
+        <UsageCount Value="81"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="services/service.apiparametros.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="Service.ApiParametros"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="57"/>
+        <CursorPos X="30" Y="220"/>
+        <UsageCount Value="47"/>
+      </Unit>
+      <Unit>
+        <Filename Value="views/view.apiparametros.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmApiParametros"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="View.ApiParametros"/>
+        <EditorIndex Value="6"/>
+        <CursorPos X="30" Y="10"/>
+        <UsageCount Value="46"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="views/view.splash.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmSplash"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="View.Splash"/>
+        <IsVisibleTab Value="True"/>
+        <EditorIndex Value="1"/>
+        <UsageCount Value="31"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="/opt/fpcupdeluxe/fpcsrc/rtl/objpas/sysutils/sysstr.inc"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="2360"/>
+        <CursorPos X="3" Y="2381"/>
+        <UsageCount Value="10"/>
+      </Unit>
+      <Unit>
+        <Filename Value="/opt/fpcupdeluxe/fpcsrc/rtl/objpas/sysutils/sysstrh.inc"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="14"/>
+        <CursorPos X="28" Y="28"/>
+        <UsageCount Value="10"/>
+      </Unit>
+      <Unit>
+        <Filename Value="/opt/fpcupdeluxe/lazarus/lcl/lresources.pp"/>
+        <UnitName Value="LResources"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="3147"/>
+        <CursorPos Y="3164"/>
+        <UsageCount Value="10"/>
+      </Unit>
+      <Unit>
+        <Filename Value="/opt/fpcupdeluxe/lazarus/lcl/controls.pp"/>
+        <UnitName Value="Controls"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="2345"/>
+        <CursorPos X="22" Y="2358"/>
+        <UsageCount Value="6"/>
+      </Unit>
+      <Unit>
+        <Filename Value="/opt/fpcupdeluxe/config_lazarus/onlinepackagemanager/packages/zeosdbo/src/dbc/ZDbcSqLite.pas"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="727"/>
+        <CursorPos Y="740"/>
+        <UsageCount Value="10"/>
+        <DefaultSyntaxHighlighter Value="Delphi"/>
+      </Unit>
+      <Unit>
+        <Filename Value="../../EditExtPackage/editext.pas"/>
+        <UnitName Value="EditExt"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="366"/>
+        <CursorPos X="40" Y="13"/>
+        <UsageCount Value="9"/>
+      </Unit>
+      <Unit>
+        <Filename Value="/opt/fpcupdeluxe/lazarus/lcl/lcltype.pp"/>
+        <UnitName Value="LCLType"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="391"/>
+        <UsageCount Value="4"/>
+      </Unit>
+      <Unit>
+        <Filename Value="/opt/fpcupdeluxe/lazarus/lcl/dbgrids.pas"/>
+        <UnitName Value="DBGrids"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="824"/>
+        <CursorPos X="14" Y="621"/>
+        <UsageCount Value="8"/>
+      </Unit>
+    </Units>
+    <JumpHistory HistoryIndex="21">
+      <Position>
+        <Filename Value="views/view.main.pas"/>
+        <Caret Line="358" TopLine="351"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.main.pas"/>
+        <Caret Line="423" Column="104" TopLine="400"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.main.pas"/>
+        <Caret Line="53" Column="29" TopLine="41"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.apiendpoints.pas"/>
+        <Caret Line="69" Column="33" TopLine="60"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.main.pas"/>
+        <Caret Line="445" Column="50" TopLine="439"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.apiendpoints.pas"/>
+        <Caret Line="67" Column="27" TopLine="65"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.main.pas"/>
+        <Caret Line="409" Column="26" TopLine="404"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.main.pas"/>
+        <Caret Line="411" Column="25" TopLine="398"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.main.pas"/>
+        <Caret Line="424" Column="26" TopLine="409"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.main.pas"/>
+        <Caret Line="418" Column="59" TopLine="407"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.apiparametros.pas"/>
+        <Caret Line="50" Column="69" TopLine="31"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.apilista.pas"/>
+        <Caret Line="27" Column="51" TopLine="19"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.apiresponses.pas"/>
+        <Caret Line="58" Column="69" TopLine="40"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.apilista.pas"/>
+        <Caret Line="37" Column="69" TopLine="20"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.apiparametros.pas"/>
+        <Caret Line="50" Column="69" TopLine="31"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.apiendpoints.pas"/>
+        <Caret Line="93" Column="26" TopLine="77"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.main.pas"/>
+        <Caret Line="415" Column="87" TopLine="408"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.apiendpoints.pas"/>
+        <Caret Line="196" Column="106" TopLine="170"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.main.pas"/>
+        <Caret Line="67" Column="28" TopLine="54"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.main.pas"/>
+        <Caret Line="425" Column="3" TopLine="420"/>
+      </Position>
+      <Position>
+        <Filename Value="util/util.config.pas"/>
+        <Caret Line="35" Column="32" TopLine="19"/>
+      </Position>
+      <Position>
+        <Filename Value="views/view.splash.pas"/>
+      </Position>
+    </JumpHistory>
+    <RunParams>
+      <FormatVersion Value="2"/>
+      <Modes ActiveMode=""/>
+    </RunParams>
+  </ProjectSession>
+</CONFIG>

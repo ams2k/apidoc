@@ -1,0 +1,256 @@
+object frmApiRotas: TfrmApiRotas
+  Left = 409
+  Height = 408
+  Top = 250
+  Width = 541
+  BorderIcons = [biSystemMenu, biMinimize]
+  BorderStyle = bsSingle
+  Caption = 'Rotas'
+  ClientHeight = 408
+  ClientWidth = 541
+  Color = 11904921
+  Font.Height = -11
+  Font.Name = 'Sans'
+  OnCloseQuery = FormCloseQuery
+  OnShow = FormShow
+  Position = poMainFormCenter
+  object panTitulo: TPanel
+    Left = 0
+    Height = 42
+    Top = 0
+    Width = 541
+    Align = alTop
+    BevelOuter = bvNone
+    BorderStyle = bsSingle
+    Caption = 'CADASTRO DE ROTA'
+    Color = 10177822
+    Font.Color = clWhite
+    Font.Height = -24
+    Font.Name = 'Sans'
+    Font.Style = [fsBold]
+    ParentBackground = False
+    ParentColor = False
+    ParentFont = False
+    TabOrder = 0
+  end
+  object edtIdRota: TEdit
+    Left = 352
+    Height = 28
+    Top = 71
+    Width = 44
+    Color = 9564657
+    TabOrder = 4
+    Text = '0'
+    Visible = False
+  end
+  object Label3: TLabel
+    Left = 8
+    Height = 16
+    Top = 52
+    Width = 129
+    Caption = 'Rota Raiz  (Ex: produtos )'
+  end
+  object edtRota: TEditExt
+    Left = 8
+    Height = 28
+    Top = 70
+    Width = 274
+    AutoSelect = False
+    Color = clWhite
+    MaxLength = 100
+    TabOrder = 1
+    FocusColor = 14024703
+  end
+  object spbNovo: TSpeedButton
+    Left = 248
+    Height = 36
+    Hint = 'Cadastrar nova Rota'
+    Top = 160
+    Width = 90
+    Caption = 'Novo'
+    Color = clWhite
+    Images = frmMain.imgIcones
+    ImageIndex = 4
+    OnClick = spbNovoClick
+    ShowHint = True
+    ParentShowHint = False
+  end
+  object spbSalvar: TSpeedButton
+    Left = 344
+    Height = 36
+    Hint = 'Salvar esta Rota'
+    Top = 160
+    Width = 90
+    Caption = 'Salvar'
+    Color = clWhite
+    Images = frmMain.imgIcones
+    ImageIndex = 0
+    OnClick = spbSalvarClick
+    ShowHint = True
+    ParentShowHint = False
+  end
+  object spbExcluir: TSpeedButton
+    Left = 439
+    Height = 36
+    Hint = 'Excluir esta Rota'
+    Top = 160
+    Width = 90
+    Caption = 'Excluir'
+    Color = clWhite
+    Images = frmMain.imgIcones
+    ImageIndex = 5
+    OnClick = spbExcluirClick
+    ShowHint = True
+    ParentShowHint = False
+  end
+  object edtPrioridade: TEditExt
+    Left = 288
+    Height = 29
+    Top = 70
+    Width = 48
+    Alignment = taCenter
+    Color = clWhite
+    Font.Height = -12
+    Font.Name = 'Sans'
+    MaxLength = 2
+    NumbersOnly = True
+    ParentFont = False
+    TabOrder = 2
+    Text = '2'
+    FocusColor = 14024703
+    NumDecimalPlaces = 0
+  end
+  object Label6: TLabel
+    Left = 288
+    Height = 17
+    Top = 51
+    Width = 39
+    Caption = 'Ordem'
+    Font.Height = -12
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object Label2: TLabel
+    Left = 8
+    Height = 17
+    Top = 100
+    Width = 152
+    Caption = 'Descrição Breve (Opcional)'
+    Font.Height = -12
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object edtDescricao: TEditExt
+    Left = 8
+    Height = 29
+    Top = 117
+    Width = 521
+    AutoSelect = False
+    Color = clWhite
+    Font.Height = -12
+    Font.Name = 'Sans'
+    MaxLength = 500
+    ParentFont = False
+    TabOrder = 3
+    FocusColor = 14024703
+  end
+  object dgRotas: TDBGrid
+    AnchorSideRight.Side = asrBottom
+    Left = 8
+    Height = 129
+    Top = 236
+    Width = 526
+    AlternateColor = 15655639
+    AutoEdit = False
+    Color = 15724527
+    Columns = <    
+      item
+        Alignment = taCenter
+        Title.Alignment = taCenter
+        Title.Color = clNavy
+        Title.Font.Height = -11
+        Title.Caption = 'ID'
+        Width = 0
+        Visible = False
+        FieldName = 'idrota'
+      end    
+      item
+        Title.Color = clNavy
+        Title.Font.Height = -11
+        Title.Caption = 'IDAPI'
+        Visible = False
+        FieldName = 'idapi'
+      end    
+      item
+        Title.Color = 9900562
+        Title.Font.Color = clWhite
+        Title.Font.Height = -11
+        Title.Caption = 'NOME DA ROTA'
+        Width = 200
+        FieldName = 'rota'
+      end    
+      item
+        Title.Color = 9900562
+        Title.Font.Color = clWhite
+        Title.Font.Height = -11
+        Title.Caption = 'DESCRIÇÃO'
+        Width = 224
+        FieldName = 'descricao'
+      end    
+      item
+        Alignment = taCenter
+        Title.Alignment = taCenter
+        Title.Color = 9900562
+        Title.Font.Color = clWhite
+        Title.Font.Height = -11
+        Title.Caption = 'PRIORIDADE'
+        Width = 80
+        FieldName = 'prioridade'
+      end>
+    DataSource = dsRotas
+    FixedCols = 0
+    Flat = True
+    Font.Color = clBlack
+    Font.Height = -11
+    Font.Name = 'Sans'
+    Options = [dgTitles, dgColumnResize, dgColumnMove, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgConfirmDelete, dgCancelOnExit]
+    ParentFont = False
+    ReadOnly = True
+    Scrollbars = ssVertical
+    TabOrder = 5
+    OnCellClick = dgRotasCellClick
+    OnDrawColumnCell = OnDrawColumnCell
+    OnDrawColumnTitle = OnDrawColumnTitle
+    OnPrepareCanvas = dgRotasPrepareCanvas
+  end
+  object Label1: TLabel
+    Left = 8
+    Height = 19
+    Top = 372
+    Width = 64
+    Caption = 'Pesquisar:'
+    Font.Color = clBlack
+    Font.Name = 'Sans'
+    ParentFont = False
+  end
+  object edtPesquisar: TEditExt
+    Left = 76
+    Height = 28
+    Top = 370
+    Width = 212
+    AutoSelect = False
+    TabOrder = 6
+    OnChange = edtPesquisarChange
+    FocusColor = 14024703
+  end
+  object zqRotas: TZQuery
+    Params = <>
+    Left = 232
+    Top = 284
+  end
+  object dsRotas: TDataSource
+    DataSet = zqRotas
+    Left = 300
+    Top = 284
+  end
+end
